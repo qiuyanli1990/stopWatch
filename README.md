@@ -1,19 +1,19 @@
-# StopWatch 语音助手
+# StopWatch Voice Assistant
 
-[English](README.en.md) | 中文
+Agora voice assistant firmware for **M5Stack StopWatch C152 (ESP32-S3R8)**, built with ESP-IDF 5.5.4 for its 466 x 466 round display.
 
-基于 **M5Stack StopWatch C152（ESP32-S3R8）** 的 Agora 语音对话固件，使用 ESP-IDF 5.5.4，适配 466 × 466 圆形屏幕。
+English | [Chinese](readme_CN.md)
 
-## 功能
+## Features
 
-- 屏幕 Wi-Fi 配网、断线重连。
-- Bot Station 配对绑定，绑定后自动开始对话。
-- RTC 双向语音、云端 3A（AEC / 降噪 / 自动增益）。
-- 兔子动画、时钟、电量、音量和亮度调节。
+- Touchscreen Wi-Fi setup and automatic reconnection.
+- Bot Station pairing and automatic conversation start after binding.
+- Two-way RTC audio with cloud AEC, noise suppression, and automatic gain control.
+- Animated rabbit, clock, battery status, volume, and brightness controls.
 
-## 构建与烧录（macOS）
+## Build and Flash (macOS)
 
-需要 Xcode Command Line Tools（未安装时运行 `xcode-select --install`）。
+Requires Xcode Command Line Tools. Install them with `xcode-select --install` if needed.
 
 ```sh
 brew install python cmake ninja
@@ -24,32 +24,32 @@ cp sdkconfig.local.example sdkconfig.local
 bash scripts/idf.sh build
 ```
 
-默认服务地址为 `https://botstation.agora.io/api`，设备型号为 `stopwatch`；需要更换时编辑 `sdkconfig.local`。Wi-Fi 可在设备屏幕上配置。
+The default API endpoint is `https://botstation.agora.io/api`, and the hardware model is `stopwatch`. Edit `sdkconfig.local` to change them. Configure Wi-Fi on the device touchscreen.
 
-查看串口，将下面的示例端口替换为实际端口后烧录：
+List serial ports, then replace the example port below with your device's port:
 
 ```sh
 ls /dev/cu.*
 bash scripts/idf.sh -p /dev/cu.usbmodemXXXX flash
 ```
 
-固件输出：`build/stopwatch_mybot.bin`。烧录后若未启动，松开 BOOT 键并复位。启动后的 USB 串口可能变化，重新查看端口后读取日志：
+Firmware output: `build/stopwatch_mybot.bin`. If the device does not start after flashing, release BOOT and reset it. The USB serial port may change after boot; check the port again before opening the monitor:
 
 ```sh
 bash scripts/idf.sh -p /dev/cu.usbmodemXXXX monitor --no-reset
 ```
 
-## 使用
+## Usage
 
-1. 开机后在屏幕配置 Wi-Fi。
-2. 在 Bot Station 输入屏幕上的配对码，完成设备绑定。
-3. 绑定后自动开始对话，屏幕上的 Start / Stop 控制开始和结束。
-4. 黄色 A 键增加音量，蓝色 B 键降低音量。
+1. Power on and configure Wi-Fi on the touchscreen.
+2. Enter the displayed pairing code in Bot Station to bind the device.
+3. A conversation starts automatically after binding. Use the on-screen Start / Stop button to start or end a conversation.
+4. Press the yellow A button to increase volume or the blue B button to decrease it.
 
-## 音频与字幕
+## Audio and Subtitles
 
-- G722，16 kHz，16-bit PCM，20 ms 音频帧。
-- 云端 3A 使用麦克风与软件播放参考信号；本地麦克风采集增益为 0 dB。
-- 字幕界面支持透明居中叠加；当前仅接入 RTC datastream，**RTM 字幕尚未接入**。
+- G722, 16 kHz, 16-bit PCM, 20 ms audio frames.
+- Cloud audio processing uses microphone audio and a software playback reference. Local microphone capture gain is 0 dB.
+- The subtitle UI supports a transparent, centered overlay. Only RTC datastream is connected; **RTM subtitles are not implemented yet**.
 
-引脚和硬件配置见 [板级说明](docs/STOPWATCH_BOARD_PORT.md)，依赖及许可证见 [第三方说明](THIRD_PARTY.md)。
+See [board configuration](docs/STOPWATCH_BOARD_PORT.md) for pin mappings and hardware details, and [third-party notices](THIRD_PARTY.md) for dependencies and licenses.
