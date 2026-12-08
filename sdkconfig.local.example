@@ -1,7 +1,5 @@
 # Copy to sdkconfig.local before the first build. This file contains no secrets.
 # Optional fallback; leave empty to configure Wi-Fi on the touchscreen.
-CONFIG_MYBOT_WIFI_SSID=""
-CONFIG_MYBOT_WIFI_PASSWORD=""
 CONFIG_MYBOT_DEVICE_API_BASE_URL="https://botstation.agora.io/api"
 CONFIG_MYBOT_HARDWARE_MODEL="stopwatch"
 
