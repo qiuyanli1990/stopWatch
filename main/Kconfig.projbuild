@@ -1,0 +1,44 @@
+menu "stopWatch MyBot app"
+    config STOPWATCH_USB_HIGH_SPEED
+        bool
+        default n
+
+    config MYBOT_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+    config MYBOT_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+    config MYBOT_DEVICE_API_BASE_URL
+        string "MyBot Device API base URL"
+        default "https://botstation.agora.io/api"
+    config MYBOT_HARDWARE_MODEL
+        string "MyBot hardware model"
+        default "stopwatch"
+    config MYBOT_AEC_BYPASS
+        bool "Bypass AEC for microphone/reference A/B measurements"
+        default n
+        help
+            Keep stereo ES8311 capture and resampling, but send the microphone
+            channel without echo cancellation. Diagnostic builds only; leave
+            disabled for normal conversations.
+
+    config MYBOT_CLOUD_3A
+        bool "Use ConvoAI cloud 3A with Mic/Ref uplink"
+        default y
+        help
+            Send the onboard microphone and RTSA speaker playback reference as interleaved
+            stereo PCM for ConvoAI cloud AEC, ANS and AGC. The RTSA codec
+            option remains mono per the cloud 3A integration contract.
+endmenu
+
+
+# esp_codec_dev 1.6 predates this switch. The component manager also evaluates
+# registry candidate manifests which refer to it during dependency resolution.
+config CODEC_UAC_SUPPORT
+    bool "USB host audio codec support"
+    default n
+    help
+        Leave disabled: StopWatch uses onboard ES8311 and USB device UAC.
+        This compatibility switch is required when resolving newer registry
+        candidate manifests with esp_codec_dev 1.6.

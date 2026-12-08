@@ -1,0 +1,3 @@
+main/pair_code_font.c linguist-generated=true
+main/subtitle_font.c linguist-generated=true
+components/agora_iot_sdk/** linguist-vendored=true
