@@ -1,5 +1,7 @@
 # StopWatch 语音助手
 
+[English](README.en.md) | 中文
+
 基于 **M5Stack StopWatch C152（ESP32-S3R8）** 的 Agora 语音对话固件，使用 ESP-IDF 5.5.4，适配 466 × 466 圆形屏幕。
 
 ## 功能
